@@ -1,30 +1,36 @@
 // Import necessary hooks and components from react-router-dom and other libraries.
 import { Link, useParams } from "react-router-dom";  // To use link for navigation and useParams to get URL parameters
 import PropTypes from "prop-types";  // To define prop types for this component
-import rigoImageUrl from "../assets/img/rigo-baby.jpg"  // Import an image asset
 import useGlobalReducer from "../hooks/useGlobalReducer";  // Import a custom hook for accessing the global state
 
 // Define and export the Single component which displays individual item details.
-export const Single = props => {
+export const Single = ({contacts, removeContact, key}) => {
   // Access the global state using the custom hook.
   const { store } = useGlobalReducer()
 
   // Retrieve the 'theId' URL parameter using useParams hook.
   const { theId } = useParams()
-  const singleTodo = store.todos.find(todo => todo.id === parseInt(theId));
+  const singleContact = store.contacts.find(todo => todo.id === parseInt(theId));
 
   return (
     <div className="container text-center">
-      {/* Display the title of the todo element dynamically retrieved from the store using theId. */}
-      <h1 className="display-4">Todo: {singleTodo?.title}</h1>
-      <hr className="my-4" />  {/* A horizontal rule for visual separation. */}
-
-      {/* A Link component acts as an anchor tag but is used for client-side routing to prevent page reloads. */}
-      <Link to="/">
-        <span className="btn btn-primary btn-lg" href="#" role="button">
-          Back home
-        </span>
-      </Link>
+      <div className="border d-flex mt-auto py-3 text-center">
+        <div className="col-3 ">
+          <img src="https://images.all-free-download.com/images/thumbjpg/orange_crush_514795.jpg" className="w-50 mx-2 rounded-circle" />
+        </div>
+        <div className="col-7 text-start mx-3">
+          <h4>{contacts?.name}</h4>
+          <p className="text-muted fs-5 text-bold"> <i className="fa-solid fa-location-dot"></i> {contacts?.address}</p>
+          <p className="text-muted"> <i className="fa-solid fa-phone mx-2"></i> {contacts?.phone}</p>
+          <p className="text-muted"> <i className="fa-solid fa-envelope mx-2"></i>{contacts.email}</p>
+        </div>
+        <div>
+          <Link to="/demo">
+            <button id= {key} type="button" className="btn btn-light"> <i className="fa-solid fa-pencil"></i></button>
+          </Link>
+          <button type="button" onClick= {removeContact} className="btn btn-light"> <i className="fa-solid fa-trash-can"></i></button>
+        </div>
+      </div>
     </div>
   );
 };
